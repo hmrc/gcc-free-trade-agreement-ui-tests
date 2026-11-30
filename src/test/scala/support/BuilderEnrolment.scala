@@ -19,8 +19,8 @@ package support
 import support.ModelEnrolmentsData
 
 object EnrolmentsDataBuilder {
-    // TO-DO: Update 'identifier' with randomised enrolment when implemented.
-    def BuildEnrolment(identifier: String = "DAH"): ModelEnrolmentsData = ModelEnrolmentsData(
-        identifierValue = identifier
-    )
+  // TO-DO: Update 'identifier' with randomised enrolment when implemented.
+  def BuildEnrolment(identifier: String = "DAH"): ModelEnrolmentsData = ModelEnrolmentsData(
+    identifierValue = identifier
+  )
 }

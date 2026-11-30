@@ -17,9 +17,9 @@
 package support
 
 case class ModelEnrolmentsData(
-    // TO-DO: Update 'enrolmentKey' with enrolment when implemented.
-    enrolmentKey: String = "FUS",
-    // TO-DO: Update 'identifierName' with enrolment when implemented.
-    identifierName: String = "ROH",
-    identifierValue: String
+  // TO-DO: Update 'enrolmentKey' with enrolment when implemented.
+  enrolmentKey: String = "FUS",
+  // TO-DO: Update 'identifierName' with enrolment when implemented.
+  identifierName: String = "ROH",
+  identifierValue: String
 )
