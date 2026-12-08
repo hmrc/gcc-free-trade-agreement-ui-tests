@@ -30,7 +30,8 @@ abstract class BasePage(pageUrl: String, pageTitle: String) extends PageObject {
   // URLs
   val baseUrl: String       = TestEnvironment.url("gcc-free-trade-agreement-frontend")
   val pageUrlFull: String   = s"$baseUrl$pageUrl"
-  val pageTitleFull: String = s"$pageTitle - gcc-free-trade-agreement-frontend - GOV.UK"
+  val pageTitleFull: String =
+    s"$pageTitle - Check if a UK exporter is registered for the UK-Gulf Cooperation Council Free Trade Agreement - GOV.UK"
 
   // Selectors
   val btnContinue: By = By.cssSelector("button.govuk-button")
