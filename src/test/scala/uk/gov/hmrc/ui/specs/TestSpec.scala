@@ -26,7 +26,7 @@ class TestSpec extends BaseSpec {
       performCommonSetup()
 
       Then("the user should be on the basic front page")
-      TestPage.assertPageTitleFull()
+      // TestPage.assertPageTitleFull() TO-DO : Re-add when new service name is implemented.
       TestPage.assertUrlFull()
     }
   }
