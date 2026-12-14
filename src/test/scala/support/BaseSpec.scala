@@ -33,9 +33,9 @@ trait BaseSpec
     with ScreenshotOnFailure {
 
   // Perform common setup
-  def performCommonSetup(enrolment: ModelEnrolmentsData = BuildEnrolment()) = {
+  def performCommonSetup(url: String, enrolment: ModelEnrolmentsData = BuildEnrolment()): Unit = {
     AuthWizPage.navigateTo()
-    AuthWizPage.enterRedirectionUrl()
+    AuthWizPage.enterRedirectionUrl(url)
     AuthWizPage.enterEnrollment(enrolment)
     AuthWizPage.continue()
   }

@@ -18,11 +18,10 @@ package uk.gov.hmrc.ui.pages
 
 import org.openqa.selenium.By
 import uk.gov.hmrc.configuration.TestEnvironment
-import uk.gov.hmrc.ui.pages.TestPage
 import support.BasePage
 import support.ModelEnrolmentsData
 
-object AuthWizPage extends BasePage(null, "Authority Wizard") {
+object AuthWizPage extends BasePage("", "Authority Wizard") {
 
   override val pageUrlFull = TestEnvironment.url("auth-login-stub") + "/gg-sign-in"
 
@@ -34,9 +33,8 @@ object AuthWizPage extends BasePage(null, "Authority Wizard") {
   override def continue(): Unit =
     click(By.cssSelector("input.govuk-button"))
 
-  def enterRedirectionUrl(): Unit =
-    // TO-DO: Replace with landing page.
-    sendKeys(selectorRedirectUrl, TestPage.pageUrlFull)
+  def enterRedirectionUrl(url: String): Unit =
+    sendKeys(selectorRedirectUrl, url)
 
   def enterEnrollment(userEnrolment: ModelEnrolmentsData): Unit = {
     sendKeys(selectorEnrolmentKey, userEnrolment.enrolmentKey)
