@@ -20,69 +20,69 @@ import uk.gov.hmrc.ui.pages._
 import support.BaseSpec
 
 class SearchSpec extends BaseSpec {
-    
-    private val strPODActive: String = "POD111111000000"
-    private val strPODInactive: String = "POD222222000000"
-    private val strPODNoHistory: String = "POD333333000000"
-    private val strPODInvalid: String = "POD444444000000"
 
-    // Preset Tests
+  private val strPODActive: String    = "POD111111000000"
+  private val strPODInactive: String  = "POD222222000000"
+  private val strPODNoHistory: String = "POD333333000000"
+  private val strPODInvalid: String   = "POD444444000000"
 
-    def setupAndSearchForPOD(pod: String): Unit = {
-        Given("the common setup is performed, and the user is on the search page.")
-        performCommonSetup(SearchPage.pageUrlFull)
-        SearchPage.assertUrlFull()
-        SearchPage.assertPageTitleFull()
+  // Preset Tests
 
-        When(s"the user enters a POD number ($pod) and clicks to search.")
-        SearchPage.clearAndSendKeys(pod)
-        SearchPage.continue()
+  def setupAndSearchForPOD(pod: String): Unit = {
+    Given("the common setup is performed, and the user is on the search page.")
+    performCommonSetup(SearchPage.pageUrlFull)
+    SearchPage.assertUrlFull()
+    SearchPage.assertPageTitleFull()
+
+    When(s"the user enters a POD number ($pod) and clicks to search.")
+    SearchPage.clearAndSendKeys(pod)
+    SearchPage.continue()
+  }
+
+  def checkDetailsPage(pod: String): Unit = {
+    Then("the user should be taken to the exporter details page.")
+    DetailsPage.assertUrlFull(pod)
+    DetailsPage.assertPageTitleFull(pod)
+  }
+
+  def checkLinkToSearch(): Unit = {
+    And("when clicking the link to search again.")
+    SearchPage.clickLink()
+
+    Then("the user should be returned to the search page.")
+    SearchPage.assertUrlFull()
+    SearchPage.assertPageTitleFull()
+  }
+
+  // Feature & Scenarios
+
+  Feature("An enroled user can search POD numbers and receive all result-types.") {
+    Scenario("POD number is active.") {
+      setupAndSearchForPOD(strPODActive)
+      checkDetailsPage(strPODActive)
+      checkLinkToSearch()
     }
 
-    def checkDetailsPage(pod: String): Unit = {
-        Then("the user should be taken to the exporter details page.")
-        DetailsPage.assertUrlFull(pod)
-        DetailsPage.assertPageTitleFull(pod)
+    Scenario("POD number is inactive") {
+      setupAndSearchForPOD(strPODInactive)
+      checkDetailsPage(strPODInactive)
+      checkLinkToSearch()
     }
 
-    def checkLinkToSearch(): Unit = {
-        And("when clicking the link to search again.")
-        SearchPage.clickLink()
-
-        Then("the user should be returned to the search page.")
-        SearchPage.assertUrlFull()
-        SearchPage.assertPageTitleFull()
+    Scenario("POD number has no history.") {
+      setupAndSearchForPOD(strPODNoHistory)
+      checkDetailsPage(strPODNoHistory)
+      checkLinkToSearch()
     }
 
-    // Feature & Scenarios
-    
-    Feature("An enroled user can search POD numbers and receive all result-types.") {
-        Scenario("POD number is active.") {
-            setupAndSearchForPOD(strPODActive)
-            checkDetailsPage(strPODActive)
-            checkLinkToSearch()
-        }
+    Scenario("POD number is invalid.") {
+      setupAndSearchForPOD(strPODInvalid)
 
-        Scenario("POD number is inactive") {
-            setupAndSearchForPOD(strPODInactive)
-            checkDetailsPage(strPODInactive)
-            checkLinkToSearch()
-        }
+      Then("the user should be taken to the not found page.")
+      NotFoundPage.assertUrlFull(strPODInvalid)
+      NotFoundPage.assertPageTitleFull()
 
-        Scenario("POD number has no history.") {
-            setupAndSearchForPOD(strPODNoHistory)
-            checkDetailsPage(strPODNoHistory)
-            checkLinkToSearch()
-        }
-        
-        Scenario("POD number is invalid.") {
-            setupAndSearchForPOD(strPODInvalid)
-
-            Then("the user should be taken to the not found page.")
-            NotFoundPage.assertUrlFull(strPODInvalid)
-            NotFoundPage.assertPageTitleFull()
-
-            checkLinkToSearch()
-        }
+      checkLinkToSearch()
     }
+  }
 }
