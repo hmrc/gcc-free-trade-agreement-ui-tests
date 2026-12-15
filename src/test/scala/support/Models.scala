@@ -27,10 +27,10 @@ case class ModelEnrolmentsData(
 )
 
 case class ModelPODData() {
-  private val rnd: String = f"${Random.nextInt(1000000)}%06d"
-  val podActive: String = s"POD111111${rnd}"
-  val podInactive: String = s"POD222222${rnd}"
-  val podNoHistory: String = s"POD333333${rnd}"
-  val podInvalid: String = s"POD444444${rnd}"
-  
+  private val rnd: String  = f"${Random.nextInt(1000000)}%06d"
+  val podActive: String    = s"POD111111$rnd"
+  val podInactive: String  = s"POD222222$rnd"
+  val podNoHistory: String = s"POD333333$rnd"
+  val podInvalid: String   = s"POD444444$rnd"
+
 }
