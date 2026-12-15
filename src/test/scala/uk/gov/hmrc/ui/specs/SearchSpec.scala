@@ -17,32 +17,30 @@
 package uk.gov.hmrc.ui.specs
 
 import uk.gov.hmrc.ui.pages._
-import support.BaseSpec
+import support._
+import support.PODDataBuilder.BuildPOD
 
 class SearchSpec extends BaseSpec {
 
-  private val strPODActive: String    = "POD111111000000"
-  private val strPODInactive: String  = "POD222222000000"
-  private val strPODNoHistory: String = "POD333333000000"
-  private val strPODInvalid: String   = "POD444444000000"
+  private val pod: ModelPODData = BuildPOD()
 
   // Preset Tests
 
-  def setupAndSearchForPOD(pod: String): Unit = {
+  def setupAndSearchForPOD(p: String): Unit = {
     Given("the common setup is performed, and the user is on the search page.")
     performCommonSetup(SearchPage.pageUrlFull)
     SearchPage.assertUrlFull()
     SearchPage.assertPageTitleFull()
 
-    When(s"the user enters a POD number ($pod) and clicks to search.")
-    SearchPage.clearAndSendKeys(pod)
+    When(s"the user enters a POD number ($p) and clicks to search.")
+    SearchPage.clearAndSendKeys(p)
     SearchPage.continue()
   }
 
-  def checkDetailsPage(pod: String): Unit = {
+  def checkDetailsPage(p: String): Unit = {
     Then("the user should be taken to the exporter details page.")
-    DetailsPage.assertUrlFull(pod)
-    DetailsPage.assertPageTitleFull(pod)
+    DetailsPage.assertUrlFull(p)
+    DetailsPage.assertPageTitleFull(p)
   }
 
   def checkLinkToSearch(): Unit = {
@@ -58,28 +56,28 @@ class SearchSpec extends BaseSpec {
 
   Feature("An enroled user can search POD numbers and receive all result-types.") {
     Scenario("POD number is active.") {
-      setupAndSearchForPOD(strPODActive)
-      checkDetailsPage(strPODActive)
+      setupAndSearchForPOD(pod.podActive)
+      checkDetailsPage(pod.podActive)
       checkLinkToSearch()
     }
 
     Scenario("POD number is inactive") {
-      setupAndSearchForPOD(strPODInactive)
-      checkDetailsPage(strPODInactive)
+      setupAndSearchForPOD(pod.podInactive)
+      checkDetailsPage(pod.podInactive)
       checkLinkToSearch()
     }
 
     Scenario("POD number has no history.") {
-      setupAndSearchForPOD(strPODNoHistory)
-      checkDetailsPage(strPODNoHistory)
+      setupAndSearchForPOD(pod.podNoHistory)
+      checkDetailsPage(pod.podNoHistory)
       checkLinkToSearch()
     }
 
     Scenario("POD number is invalid.") {
-      setupAndSearchForPOD(strPODInvalid)
+      setupAndSearchForPOD(pod.podInvalid)
 
       Then("the user should be taken to the not found page.")
-      NotFoundPage.assertUrlFull(strPODInvalid)
+      NotFoundPage.assertUrlFull(pod.podInvalid)
       NotFoundPage.assertPageTitleFull()
 
       checkLinkToSearch()

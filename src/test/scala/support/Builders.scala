@@ -16,11 +16,15 @@
 
 package support
 
-import support.ModelEnrolmentsData
+import support._
 
 object EnrolmentsDataBuilder {
   // TO-DO: Update 'identifier' with randomised enrolment when implemented.
   def BuildEnrolment(identifier: String = "DAH"): ModelEnrolmentsData = ModelEnrolmentsData(
     identifierValue = identifier
   )
+}
+
+object PODDataBuilder {
+  def BuildPOD(): ModelPODData = ModelPODData()
 }

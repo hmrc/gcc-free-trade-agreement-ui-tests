@@ -16,6 +16,8 @@
 
 package support
 
+import scala.util.Random
+
 case class ModelEnrolmentsData(
   // TO-DO: Update 'enrolmentKey' with enrolment when implemented.
   enrolmentKey: String = "FUS",
@@ -23,3 +25,12 @@ case class ModelEnrolmentsData(
   identifierName: String = "ROH",
   identifierValue: String
 )
+
+case class ModelPODData() {
+  private val rnd: String = f"${Random.nextInt(1000000)}%06d"
+  val podActive: String = s"POD111111${rnd}"
+  val podInactive: String = s"POD222222${rnd}"
+  val podNoHistory: String = s"POD333333${rnd}"
+  val podInvalid: String = s"POD444444${rnd}"
+  
+}
