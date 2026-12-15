@@ -18,4 +18,4 @@ package uk.gov.hmrc.ui.pages
 
 import support.BasePage
 
-object TestPage extends BasePage("", "gcc-free-trade-agreement-frontend") {}
+object DetailsPage extends BasePage("/exporter-details?pod=", "Exporter details for") {}

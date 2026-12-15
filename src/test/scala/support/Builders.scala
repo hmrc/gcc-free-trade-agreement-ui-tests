@@ -16,10 +16,15 @@
 
 package support
 
-case class ModelEnrolmentsData(
-  // TO-DO: Update 'enrolmentKey' with enrolment when implemented.
-  enrolmentKey: String = "FUS",
-  // TO-DO: Update 'identifierName' with enrolment when implemented.
-  identifierName: String = "ROH",
-  identifierValue: String
-)
+import support._
+
+object EnrolmentsDataBuilder {
+  // TO-DO: Update 'identifier' with randomised enrolment when implemented.
+  def BuildEnrolment(identifier: String = "DAH"): ModelEnrolmentsData = ModelEnrolmentsData(
+    identifierValue = identifier
+  )
+}
+
+object PODDataBuilder {
+  def BuildPOD(): ModelPODData = ModelPODData()
+}

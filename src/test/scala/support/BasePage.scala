@@ -27,37 +27,43 @@ import java.time.Duration
 
 abstract class BasePage(pageUrl: String, pageTitle: String) extends PageObject {
 
-  // URLs
-  val baseUrl: String       = TestEnvironment.url("gcc-free-trade-agreement-frontend")
-  val pageUrlFull: String   = s"$baseUrl$pageUrl"
-  val pageTitleFull: String =
-    s"$pageTitle - Check if a UK exporter is registered for the UK-Gulf Cooperation Council Free Trade Agreement - GOV.UK"
+  // Values
+
+  val baseUrl: String      = TestEnvironment.url("gcc-free-trade-agreement-frontend")
+  val pageUrlFull: String  = s"$baseUrl$pageUrl"
+  val serviceTitle: String =
+    "Check if a UK exporter is registered for the UK-Gulf Cooperation Council Free Trade Agreement - GOV.UK"
 
   // Selectors
-  val btnContinue: By = By.cssSelector("button.govuk-button")
-  val inpTextBox: By  = By.cssSelector("input.govuk-input")
 
-  // Common Functions
+  val inpTextBox: By                         = By.cssSelector("input.govuk-input")
+  val btnContinue: By                        = By.cssSelector("button.govuk-button")
+  def getLink(lnk: String = pageUrl): String = s"a.govuk-link[href='/gcc-free-trade-agreement-frontend$lnk']"
+
+  // Common Actions
+
   def fluentWait: Wait[WebDriver] = new FluentWait[WebDriver](Driver.instance)
     .withTimeout(Duration.ofSeconds(10))
     .pollingEvery(Duration.ofSeconds(2))
 
-  def navigateTo(urlToGet: String = pageUrlFull): Unit =
-    get(urlToGet)
+  def navigateTo(urlToGet: String = pageUrlFull): Unit = get(urlToGet)
 
-  def assertPageTitleFull(titleToCheck: String = pageTitleFull): Unit =
-    assert(
-      getTitle.contains(titleToCheck),
-      s"Page title was [$getTitle], but it was expected to contain '[$titleToCheck]'."
-    )
+  def clickLink(linkToClick: String = getLink()): Unit = click(By.cssSelector(linkToClick))
 
-  def assertUrlFull(urlToCheck: String = pageUrlFull): Unit =
-    fluentWait.until(ExpectedConditions.urlContains(urlToCheck))
-    assert(getCurrentUrl == urlToCheck, s"Url was: [$getCurrentUrl], but [$urlToCheck] was expected.")
-
-  def clickLink(linkText: String): Unit = click(By.cssSelector(linkText))
+  def clearAndSendKeys(value: String): Unit = sendKeys(inpTextBox, value)
 
   def continue(): Unit = click(btnContinue)
 
-  def clearAndSendKeys(value: String): Unit = sendKeys(inpTextBox, value)
+  // Assertions
+
+  def assertPageTitleFull(titleRegex: String = "", titleToAssert: String = pageTitle): Unit =
+    val title: String =
+      titleToAssert
+        + (if (!titleRegex.isEmpty()) s" $titleRegex" else "")
+        + s" - $serviceTitle"
+    assert(getTitle.contains(title), s"Page title incorrect: \n$getTitle \nWhat was expected: \n$title \n")
+
+  def assertUrlFull(urlRegex: String = "", urlToAssert: String = pageUrlFull): Unit =
+    fluentWait.until(ExpectedConditions.urlContains(urlToAssert + urlRegex))
+    assert(getCurrentUrl == (urlToAssert + urlRegex), s"Url incorrect: \n$getCurrentUrl \n")
 }

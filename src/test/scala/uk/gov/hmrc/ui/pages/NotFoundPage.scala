@@ -14,20 +14,8 @@
  * limitations under the License.
  */
 
-package uk.gov.hmrc.ui.specs
+package uk.gov.hmrc.ui.pages
 
-import uk.gov.hmrc.ui.pages._
-import support.BaseSpec
+import support.BasePage
 
-class TestSpec extends BaseSpec {
-  Feature("Test spec feature block") {
-    Scenario("Test spec feature scenario block") {
-      Given("the common setup is performed,")
-      performCommonSetup()
-
-      Then("the user should be on the basic front page")
-      // TestPage.assertPageTitleFull() TO-DO : Re-add when new service name is implemented.
-      TestPage.assertUrlFull()
-    }
-  }
-}
+object NotFoundPage extends BasePage("/pod-not-found?pod=", "We could not find this POD number") {}

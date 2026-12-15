@@ -16,11 +16,21 @@
 
 package support
 
-import support.ModelEnrolmentsData
+import scala.util.Random
 
-object EnrolmentsDataBuilder {
-  // TO-DO: Update 'identifier' with randomised enrolment when implemented.
-  def BuildEnrolment(identifier: String = "DAH"): ModelEnrolmentsData = ModelEnrolmentsData(
-    identifierValue = identifier
-  )
+case class ModelEnrolmentsData(
+  // TO-DO: Update 'enrolmentKey' with enrolment when implemented.
+  enrolmentKey: String = "FUS",
+  // TO-DO: Update 'identifierName' with enrolment when implemented.
+  identifierName: String = "ROH",
+  identifierValue: String
+)
+
+case class ModelPODData() {
+  private val rnd: String  = f"${Random.nextInt(1000000)}%06d"
+  val podActive: String    = s"POD111111$rnd"
+  val podInactive: String  = s"POD222222$rnd"
+  val podNoHistory: String = s"POD333333$rnd"
+  val podInvalid: String   = s"POD444444$rnd"
+
 }
